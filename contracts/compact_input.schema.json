@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Secure Wave Compact AI Input 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "assessment_mode",
+    "provenance",
+    "target",
+    "capture",
+    "advertised_security",
+    "observations",
+    "radio_environment",
+    "missing_information",
+    "conflicting_evidence",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessment_mode": {
+      "enum": [
+        "import_capture",
+        "mock",
+        "connected_only"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "band",
+        "channel",
+        "frequency_mhz"
+      ],
+      "properties": {
+        "band": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "frequency_mhz": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_seconds",
+        "truncated_frames",
+        "malformed_frames"
+      ],
+      "properties": {
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "truncated_frames": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "malformed_frames": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "advertised_security": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "observation_count",
+          "first_observed_offset_seconds",
+          "last_observed_offset_seconds",
+          "features",
+          "wireless_capabilities"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "observation_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/feature"
+            }
+          },
+          "wireless_capabilities": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/feature"
+            }
+          },
+          "first_observed_offset_seconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "last_observed_offset_seconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_statistics",
+        "connection_status",
+        "connection_events",
+        "negotiated_security"
+      ],
+      "properties": {
+        "frame_statistics": {
+          "type": "object"
+        },
+        "connection_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "connection_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subtype",
+              "features",
+              "evidence_refs",
+              "count"
+            ],
+            "properties": {
+              "subtype": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "features": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/feature"
+                }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "enum": [
+                  "authentication_observed",
+                  "authentication_response",
+                  "association_requested",
+                  "association_response",
+                  "reassociation_requested",
+                  "reassociation_response",
+                  "deauthentication_observed",
+                  "disassociation_observed",
+                  "sa_query_observed"
+                ]
+              }
+            }
+          }
+        },
+        "negotiated_security": {
+          "$ref": "#/$defs/feature"
+        },
+        "advanced_passive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event_counts",
+            "authentication_failures",
+            "disconnect_events",
+            "advertisement_inconsistencies",
+            "negotiation_status"
+          ],
+          "properties": {
+            "event_counts": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "authentication_observed",
+                  "authentication_response",
+                  "association_requested",
+                  "association_response",
+                  "reassociation_requested",
+                  "reassociation_response",
+                  "deauthentication_observed",
+                  "disassociation_observed",
+                  "sa_query_observed"
+                ]
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "authentication_failures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status_code",
+                  "authentication_method",
+                  "evidence_refs"
+                ],
+                "properties": {
+                  "status_code": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "authentication_method": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "evidence_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^(advertisement|observation)-[0-9-]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "disconnect_events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "reason_code",
+                  "evidence_refs"
+                ],
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "deauthentication_observed",
+                      "disassociation_observed"
+                    ]
+                  },
+                  "reason_code": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "evidence_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^(advertisement|observation)-[0-9-]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "advertisement_inconsistencies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "field",
+                  "requested_refs",
+                  "advertised_refs"
+                ],
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "akm_suites",
+                      "pairwise_ciphers",
+                      "pmf_capable"
+                    ]
+                  },
+                  "requested_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^(advertisement|observation)-[0-9-]+$"
+                    }
+                  },
+                  "advertised_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^(advertisement|observation)-[0-9-]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "negotiation_status": {
+              "const": "unknown"
+            }
+          }
+        }
+      }
+    },
+    "radio_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frequency_mhz",
+        "rssi_dbm"
+      ],
+      "properties": {
+        "frequency_mhz": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "uniqueItems": true
+        },
+        "rssi_dbm": {
+          "type": "object"
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array"
+    },
+    "conflicting_evidence": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anonymized",
+        "scope"
+      ],
+      "properties": {
+        "anonymized": {
+          "type": "boolean"
+        },
+        "scope": {
+          "const": "selected_bssid"
+        }
+      }
+    },
+    "assessment_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "enum": [
+            "1.1.0",
+            "1.2.0",
+            "1.3.0",
+            "1.4.0"
+          ]
+        },
+        "processing_method": {
+          "enum": [
+            "allowlisted_tshark_metadata",
+            "networkmanager_metadata"
+          ]
+        },
+        "acquisition_source": {
+          "enum": [
+            "live_capture",
+            "import_capture",
+            "mock",
+            "local_connection"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "advertisement_only",
+            "management_metadata",
+            "connected_only"
+          ]
+        },
+        "evidence_quality": {
+          "enum": [
+            "EVIDENCE_READY",
+            "PARTIAL_EVIDENCE",
+            "NO_EVIDENCE"
+          ]
+        },
+        "methodology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "enum": ["1.1.0", "2.0.0"]
+            },
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxItems": 1000
+            },
+            "risk_levels": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "LOW": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "MEDIUM": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "HIGH": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ]
+            },
+            "abstention": {
+              "type": "string",
+              "minLength": 1
+            },
+            "risk_basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "version",
+            "dimensions",
+            "risk_levels",
+            "abstention",
+            "risk_basis"
+          ]
+        },
+        "technical_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "observation",
+                  "conformance",
+                  "hardening"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "unknown",
+                  "matches",
+                  "differs",
+                  "consider",
+                  "conflicting",
+                  "not_applicable"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 1000
+              },
+              "applicability": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 1000
+              },
+              "observed_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 1000
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 1000
+              },
+              "knowledge_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "rule_id",
+              "kind",
+              "status",
+              "fields",
+              "applicability",
+              "evidence_refs"
+            ]
+          },
+          "maxItems": 1000
+        },
+        "capture_profile": {
+          "const": "advanced_passive"
+        },
+        "assessment_profile": {
+          "const": "connected"
+        },
+        "passive_status": {
+          "const": "unavailable"
+        }
+      },
+      "required": [
+        "contract_version",
+        "processing_method",
+        "acquisition_source",
+        "scope",
+        "evidence_quality",
+        "methodology",
+        "technical_checks"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "captured",
+        "local_connection"
+      ]
+    },
+    "connected": {
+      "$ref": "#/$defs/connected"
+    }
+  },
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "value"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "not_observed",
+            "unsupported",
+            "malformed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "value": {}
+      }
+    },
+    "connected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "outcome",
+        "connected_security",
+        "network_configuration",
+        "verification"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "incomplete"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "verified",
+            "authentication_unconfirmed",
+            "ap_unavailable",
+            "bssid_or_channel_mismatch",
+            "unsupported_security",
+            "security_changed",
+            "ip_configuration_unconfirmed",
+            "usb_not_idle",
+            "adapter_changed",
+            "route_guard",
+            "cleanup_unconfirmed",
+            "activation_failed",
+            "worker_unavailable",
+            "worker_timeout",
+            "invalid_scope",
+            "cancelled"
+          ]
+        },
+        "connected_security": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "source",
+                "bssid_verified",
+                "authentication",
+                "protocol",
+                "akm",
+                "cipher",
+                "pmf",
+                "stability"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "const": "connected-link"
+                },
+                "source": {
+                  "const": "local_connection"
+                },
+                "bssid_verified": {
+                  "const": true
+                },
+                "personal_profile_verified": {
+                  "const": true
+                },
+                "passphrase_check": {
+                  "enum": ["below_minimum", "repeating", "basic_checks_met"]
+                },
+                "authentication": {
+                  "const": "accepted_for_sample"
+                },
+                "protocol": {
+                  "enum": [
+                    null,
+                    "Open",
+                    "RSN",
+                    "WPA"
+                  ]
+                },
+                "akm": {
+                  "enum": [
+                    null,
+                    "PSK",
+                    "PSK-SHA256",
+                    "FT-PSK",
+                    "SAE",
+                    "FT-SAE"
+                  ]
+                },
+                "cipher": {
+                  "const": null
+                },
+                "pmf": {
+                  "const": null
+                },
+                "stability": {
+                  "enum": [
+                    "held_during_sample",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "network_configuration": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "source",
+                "ipv4",
+                "ipv6",
+                "captive_portal"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "const": "connected-network"
+                },
+                "source": {
+                  "const": "operating_system_metadata"
+                },
+                "ipv4": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "prefix_lengths",
+                    "dhcp",
+                    "dns_count",
+                    "gateway",
+                    "route_count"
+                  ],
+                  "properties": {
+                    "prefix_lengths": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "maxItems": 32,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 32
+                      }
+                    },
+                    "dhcp": {
+                      "enum": [
+                        "observed",
+                        "unknown"
+                      ]
+                    },
+                    "dns_count": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 16
+                        }
+                      ]
+                    },
+                    "gateway": {
+                      "enum": [
+                        "observed",
+                        "unknown"
+                      ]
+                    },
+                    "route_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 64
+                    }
+                  }
+                },
+                "ipv6": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "prefix_lengths",
+                    "dhcp",
+                    "dns_count",
+                    "gateway",
+                    "route_count"
+                  ],
+                  "properties": {
+                    "prefix_lengths": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "maxItems": 32,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 128
+                      }
+                    },
+                    "dhcp": {
+                      "enum": [
+                        "observed",
+                        "unknown"
+                      ]
+                    },
+                    "dns_count": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 16
+                        }
+                      ]
+                    },
+                    "gateway": {
+                      "enum": [
+                        "observed",
+                        "unknown"
+                      ]
+                    },
+                    "route_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 64
+                    }
+                  }
+                },
+                "captive_portal": {
+                  "enum": [
+                    "advertised",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "verification": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "source",
+              "kind",
+              "expected_source",
+              "expected_access",
+              "observed"
+            ],
+            "properties": {
+              "evidence_id": {
+                "enum": [
+                  "connected-client_isolation",
+                  "connected-guest_isolation",
+                  "connected-segmentation",
+                  "connected-management_exposure"
+                ]
+              },
+              "source": {
+                "const": "authorized_verification"
+              },
+              "kind": {
+                "enum": [
+                  "client_isolation",
+                  "guest_isolation",
+                  "segmentation",
+                  "management_exposure"
+                ]
+              },
+              "expected_source": {
+                "const": "user_provided"
+              },
+              "expected_access": {
+                "enum": [
+                  "allowed",
+                  "blocked",
+                  "unknown"
+                ]
+              },
+              "observed": {
+                "enum": [
+                  "reachable",
+                  "refused",
+                  "no_response",
+                  "not_assessed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
