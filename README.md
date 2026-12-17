@@ -1,14 +1,27 @@
 # LukaSec
 
-**Phân tích cấu hình bảo mật Wi-Fi trên Ubuntu bằng Qwen3-1.7B và LoRA đã tinh chỉnh.** LukaSec hiển thị riêng các cơ chế bảo vệ, rủi ro của liên kết và mức độ đầy đủ của bằng chứng. Giao diện và hướng dẫn sử dụng bằng tiếng Việt.
+[![LukaSec 2.0.0](https://img.shields.io/badge/LukaSec-v2.0.0-0969da)](https://github.com/tuicodengu/lukasec/releases/tag/v2.0.0)
+![Ubuntu 24.04 LTS](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?logo=ubuntu&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+[![Giấy phép MIT](https://img.shields.io/badge/License-MIT-16835A)](LICENSE)
 
-[Tải mã nguồn ZIP](https://github.com/tuicodengu/lukasec/archive/refs/heads/main.zip) · [Hướng dẫn PDF](docs/HUONG_DAN_SU_DUNG_LukaSec.pdf) · [Bản phát hành và LoRA](https://github.com/tuicodengu/lukasec/releases/tag/v2.0.0)
+**LukaSec giúp bạn đọc và đánh giá cấu hình bảo mật Wi-Fi trên Ubuntu.** Khi mở một tệp Wi-Fi, bạn có thể xem liên kết đang dùng cơ chế bảo vệ nào, vì sao ứng dụng đưa ra mức rủi ro đó và còn thiếu bằng chứng gì.
+
+Giao diện dùng tiếng Việt. Bạn có thể nhập tệp mà chưa cần cài AI. Khi bật phân tích cục bộ, LukaSec chạy Qwen3-1.7B với bộ LoRA đã tinh chỉnh ngay trên máy.
+
+**[Tải LukaSec 2.0.0](https://github.com/tuicodengu/lukasec/releases/download/v2.0.0/LukaSec.zip)** · [Cài đặt](#cài-đặt-lần-đầu) · [Hướng dẫn PDF](docs/HUONG_DAN_SU_DUNG_LukaSec.pdf) · [LoRA và mã kiểm tra SHA-256](https://github.com/tuicodengu/lukasec/releases/tag/v2.0.0)
 
 ![Kết luận của LukaSec với dữ liệu mô phỏng](docs/assets/assessment-v2/ket-luan.png)
 
 *Ảnh minh họa dùng dữ liệu mô phỏng. Chỉ đánh giá mạng và tệp mà bạn có quyền sử dụng.*
 
 ## Cài đặt lần đầu
+
+| Bạn muốn làm gì? | Các bước trên Ubuntu |
+| --- | --- |
+| Mở giao diện và nhập tệp có sẵn | Chạy `bash cai_dat.sh --basic`, sau đó chạy `bash chay.sh`. |
+| Phân tích tệp bằng AI cục bộ | Cài bản cơ bản, sau đó làm bước 2 và 3. |
+| Dùng USB Wi-Fi tương thích | Cài đầy đủ ở bước 1. Làm thêm bước 2 và 3 nếu cần AI. |
 
 Dùng **Ubuntu Desktop 24.04 LTS x86-64** với Python 3.12 và Internet. Nên dành khoảng 20 GB trống cho mô hình, thư viện và tệp tải tạm. Chạy AI bằng CPU cần ít nhất 8 GiB RAM khả dụng. Giao diện và chức năng nhập tệp có thể hoạt động khi chưa cài AI.
 
@@ -67,3 +80,7 @@ Phạm vi đánh giá là cấu hình liên kết Wi-Fi quan sát được. Mứ
 - [Mã nguồn ban đầu của nhóm Secure Wave Analyzer](https://github.com/Sugar062/ATMKD) · [Giấy phép mã nguồn MIT](LICENSE) · [Nguồn dữ liệu nhà sản xuất](data/oui_vendors_ATTRIBUTION.txt)
 
 Mã nguồn không kèm khóa API, dữ liệu quét cá nhân, môi trường Python hoặc trọng số Qwen. Mô hình gốc có [giấy phép riêng](https://huggingface.co/Qwen/Qwen3-1.7B/blob/main/LICENSE).
+
+## Đóng góp
+
+Xem [lịch sử phiên bản](CHANGELOG.md) và [hướng dẫn đóng góp](CONTRIBUTING.md). Khi [báo lỗi](https://github.com/tuicodengu/lukasec/issues/new/choose), hãy dùng dữ liệu mô phỏng và che thông tin nhận diện mạng trong ảnh chụp màn hình.
