@@ -31,7 +31,7 @@ Mỗi mục ghi một kết quả riêng: PASS / FAIL / BLOCKED / NOT TESTED. Kh
 
 | # / Mục tiêu | Điều kiện ban đầu | Thao tác | Kết quả mong đợi | Tiêu chí PASS | Nếu FAIL |
 |---|---|---|---|---|---|
-| 1. Clone đúng repository | Git và Internet | `git clone https://github.com/tuicodengu/lukasec.git`; `cd lukasec` | Kho tuicodengu/lukasec có code Linux | `git remote -v` đúng URL; không có capture/venv/model trong tracked files | Kiểm tra mạng/quyền GitHub/URL; không clone nhánh AI thay thế |
+| 1. Clone đúng repository | Git và Internet | `git clone https://github.com/David2x6/lukasec.git`; `cd lukasec` | Kho David2x6/lukasec có code Linux | `git remote -v` đúng URL; không có capture/venv/model trong tracked files | Kiểm tra mạng/quyền GitHub/URL; không clone nhánh AI thay thế |
 | 2. Xác nhận branch | Bài 1 xong | `git branch --show-current`; `git rev-parse HEAD`; `git status --short` | main và tree sạch | Branch đúng, lưu hash để đối chiếu handoff | `git fetch origin`; checkout đúng branch; giữ lại thay đổi cá nhân trước khi chuyển |
 | 3. Setup dependency | Desktop user có quyền sudo | `bash cai_dat.sh`; nếu cần theo UBUNTU_SETUP cấp nhóm wireshark rồi logout/login; `bash cai_dat.sh --check` | apt/pip/venv/helper và non-root dumpcap sẵn sàng | --check exit 0; Python >=3.11, Tk import được | Đọc lỗi apt/pip/phiên bản; xử lý quyền dumpcap theo setup; không chạy GUI sudo |
 | 4. Nhận USB hệ thống | Setup xong; USB chưa cắm | Cắm TP-Link; khi cần `lsusb`, `iw dev`, `iw phy` | USB 2357:010c và một interface wireless hiện ra | Nhận đúng hardware và driver; không dựa vào tên wlan1 | Đổi cổng USB, kiểm tra driver/kernel log; không cài driver lạ; chuyển Import fallback |

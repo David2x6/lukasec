@@ -9,7 +9,7 @@
 
 Giao diện dùng tiếng Việt. Bạn có thể nhập tệp mà chưa cần cài AI. Khi bật phân tích cục bộ, LukaSec chạy Qwen3-1.7B với bộ LoRA đã tinh chỉnh ngay trên máy.
 
-**[Tải LukaSec 2.0.0](https://github.com/tuicodengu/lukasec/releases/download/v2.0.0/LukaSec.zip)** · [Cài đặt](#cài-đặt-lần-đầu) · [Hướng dẫn PDF](docs/HUONG_DAN_SU_DUNG_LukaSec.pdf) · [LoRA và mã kiểm tra SHA-256](https://github.com/tuicodengu/lukasec/releases/tag/v2.0.0)
+**[Tải mã nguồn ZIP](https://github.com/David2x6/lukasec/archive/refs/heads/main.zip)** · [Cài đặt](#cài-đặt-lần-đầu) · [Hướng dẫn PDF](docs/HUONG_DAN_SU_DUNG_LukaSec.pdf) · [LoRA và SHA-256 của bản gốc](https://github.com/tuicodengu/lukasec/releases/tag/v2.0.0)
 
 ![Kết luận của LukaSec với dữ liệu mô phỏng](docs/assets/assessment-v2/ket-luan.png)
 
@@ -28,7 +28,7 @@ Dùng **Ubuntu Desktop 24.04 LTS x86-64** với Python 3.12 và Internet. Nên d
 Giải nén ZIP vào thư mục cá nhân, mở Terminal trong thư mục có `cai_dat.sh` và `chay.sh`. Nếu dùng Git, lấy mã nguồn bằng hai lệnh sau.
 
 ```bash
-git clone https://github.com/tuicodengu/lukasec.git
+git clone https://github.com/David2x6/lukasec.git
 cd lukasec
 ```
 
@@ -77,10 +77,10 @@ Phạm vi đánh giá là cấu hình liên kết Wi-Fi quan sát được. Mứ
 
 - [Cài AI và sử dụng từng màn hình](docs/AI_INTEGRATION_GUIDE.md) · [Hướng dẫn Ubuntu](docs/UBUNTU_SETUP.md)
 - [Phương pháp đánh giá](docs/SECURITY_ASSESSMENT_METHODOLOGY.md) · [Kết quả thử nghiệm](docs/AI_EVALUATION_REPORT.md) · [Kịch bản trình bày](docs/DEMO_SCENARIOS.md)
-- [Mã nguồn ban đầu của nhóm Secure Wave Analyzer](https://github.com/Sugar062/ATMKD) · [Giấy phép mã nguồn MIT](LICENSE) · [Nguồn dữ liệu nhà sản xuất](data/oui_vendors_ATTRIBUTION.txt)
+- [LukaSec 2.0.0 gốc](https://github.com/tuicodengu/lukasec) · [Mã nguồn ban đầu của nhóm Secure Wave Analyzer](https://github.com/Sugar062/ATMKD) · [Giấy phép mã nguồn MIT](LICENSE) · [Nguồn dữ liệu nhà sản xuất](data/oui_vendors_ATTRIBUTION.txt)
 
 Mã nguồn không kèm khóa API, dữ liệu quét cá nhân, môi trường Python hoặc trọng số Qwen. Mô hình gốc có [giấy phép riêng](https://huggingface.co/Qwen/Qwen3-1.7B/blob/main/LICENSE).
 
 ## Đóng góp
 
-Xem [lịch sử phiên bản](CHANGELOG.md) và [hướng dẫn đóng góp](CONTRIBUTING.md). Khi [báo lỗi](https://github.com/tuicodengu/lukasec/issues/new/choose), hãy dùng dữ liệu mô phỏng và che thông tin nhận diện mạng trong ảnh chụp màn hình.
+Xem [lịch sử phiên bản](CHANGELOG.md) và [hướng dẫn đóng góp](CONTRIBUTING.md). Khi [báo lỗi](https://github.com/David2x6/lukasec/issues/new/choose), hãy dùng dữ liệu mô phỏng và che thông tin nhận diện mạng trong ảnh chụp màn hình.

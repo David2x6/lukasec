@@ -5,7 +5,7 @@ Nền tảng bảo vệ đồ án: Ubuntu 24.04 LTS máy thật, desktop session
 ## Lấy mã nguồn và cài đặt
 
 ```bash
-git clone https://github.com/tuicodengu/lukasec.git
+git clone https://github.com/David2x6/lukasec.git
 cd lukasec
 bash cai_dat.sh
 bash chay.sh
